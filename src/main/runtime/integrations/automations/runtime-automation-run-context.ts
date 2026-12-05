@@ -8,6 +8,7 @@ import type {
   AutomationWorkspaceMode
 } from '../../../../shared/automations/automation-definition'
 import type { Repo } from '../../../../shared/repository/repo-types'
+import type { SavedWait } from '../../../automations/automation-wait-continuation'
 
 export function assertAutomationRunContextMatchesTarget(
   runContext:
@@ -40,6 +41,19 @@ export type RuntimeAutomationCreateInput = Omit<
   workspaceMode?: AutomationWorkspaceMode
   timezone?: string
   destination?: AutomationDestination
+  /** Set by this host's create request, never a client: what the wait already heard, read from the
+   *  rules and recipient it is about to be saved with. */
+  heardOnSave?: (wait: SavedWait) => Promise<string[]>
+}
+
+/** The wait's `once` as saved, with what it already heard. */
+export async function onceAsSaved(
+  input: Pick<RuntimeAutomationCreateInput, 'enabled' | 'heardOnSave'>,
+  once: NonNullable<RuntimeAutomationCreateInput['once']>,
+  saved: Pick<SavedWait, 'bot' | 'on'>
+): Promise<NonNullable<RuntimeAutomationCreateInput['once']>> {
+  const heard = (await input.heardOnSave?.({ ...saved, once, enabled: input.enabled })) ?? []
+  return heard.length > 0 ? { ...once, heard } : once
 }
 
 export type RuntimeAutomationUpdateInput = Omit<

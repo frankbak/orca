@@ -17,12 +17,12 @@ export function isPrStateEvent(event: Pick<AutomationRunEvent, 'source' | 'event
   return event.source === 'github' && HEARD_KINDS.includes(event.event)
 }
 
-/** The pull requests the automation follows the CI or conflict state of, by subject. */
-export function prStateSubjects(automation: Pick<Automation, 'on'>): Set<string> {
-  return new Set([...prStateFollows(automation)].map((follow) => follow.split(' ')[1]))
+/** It follows some pull request's CI or conflict state. */
+export function followsPrState(automation: Pick<Automation, 'on'>): boolean {
+  return prStateFollows(automation).size > 0
 }
 
-/** Each CI or conflict rule it follows, as its kind and subject. */
+/** Each CI or conflict rule it follows, as its kind and subject as saved. */
 function prStateFollows(automation: Pick<Automation, 'on'>): Set<string> {
   return new Set(
     (automation.on ?? []).flatMap((rule) =>
@@ -33,22 +33,24 @@ function prStateFollows(automation: Pick<Automation, 'on'>): Set<string> {
   )
 }
 
-/** Where its runs go and whom they act for, so a chat that heard state is the one its wait tells. */
+/** The same CI and conflict rules on the same pull requests, both as saved. */
+export function sameFollows(a: Pick<Automation, 'on'>, b: Pick<Automation, 'on'>): boolean {
+  const before = prStateFollows(a)
+  const after = prStateFollows(b)
+  return before.size === after.size && [...after].every((follow) => before.has(follow))
+}
+
+/** The chat its runs go to and whom they act for, so a chat that heard state is the one its wait
+ *  tells. Where results post doesn't change what that chat's agent was told. */
 function recipientOf(bot: AutomationBotTarget | undefined): string {
   if (!bot) {
     return ''
   }
-  const { resultsTo } = bot
-  const results =
-    typeof resultsTo === 'string'
-      ? resultsTo
-      : ['channel' in resultsTo ? resultsTo.channel : resultsTo.linearIssue, resultsTo.ref ?? '']
   return JSON.stringify([
     bot.botId,
     bot.runsIn,
     bot.chat?.sessionId ?? '',
     bot.chat?.toConversation ?? false,
-    results,
     bot.home ?? ''
   ])
 }
@@ -60,19 +62,17 @@ export function sameRecipient(
   return recipientOf(a) === recipientOf(b)
 }
 
-/** An edit that stops it following as it did: resumed after a pause, moved to another chat or
- *  person, or onto other CI or conflict rules. What it heard before no longer holds. */
+/** An edit that starts it following anew: made a wait, resumed after a pause, moved to another chat
+ *  or person, or onto other CI or conflict rules. What it heard before no longer holds. */
 export function breaksFollow(
-  current: Pick<Automation, 'enabled' | 'bot' | 'on'>,
-  next: Pick<Automation, 'enabled' | 'bot' | 'on'>
+  current: Pick<Automation, 'enabled' | 'bot' | 'on' | 'once'>,
+  next: Pick<Automation, 'enabled' | 'bot' | 'on' | 'once'>
 ): boolean {
-  const before = prStateFollows(current)
-  const after = prStateFollows(next)
   return (
+    (!current.once && next.once !== undefined) ||
     (current.enabled === false && next.enabled) ||
     !sameRecipient(current.bot, next.bot) ||
-    before.size !== after.size ||
-    [...after].some((follow) => !before.has(follow))
+    !sameFollows(current, next)
   )
 }
 
@@ -89,16 +89,16 @@ function heardOf(event: PrStateEvent): string {
   return [event.event, event.subject?.toLowerCase() ?? '', event.key, result].join(' ')
 }
 
-/** What a wait made from a run's own turn has already heard: what the wait that ran it had heard,
- *  and the run's event when it is pull request state; only for the new wait's pull requests. */
+/** What a wait made from a run's own turn, following what the wait that ran it follows, has
+ *  already heard: what that wait had heard, and the run's event when one of its CI or conflict
+ *  rules took it. */
 export function continuedHeard(
-  wait: Pick<Automation, 'on'>,
-  ran: Pick<Automation, 'once'>,
-  event: PrStateEvent | undefined
+  ran: Pick<Automation, 'on' | 'once'>,
+  event: (PrStateEvent & Pick<AutomationRunEvent, 'triggerId'>) | undefined
 ): string[] {
-  const subjects = prStateSubjects(wait)
-  const carried = (ran.once?.heard ?? []).filter((heard) => subjects.has(heard.split(' ')[1]))
-  if (!event || !isPrStateEvent(event) || !subjects.has(event.subject?.toLowerCase() ?? '')) {
+  const carried = ran.once?.heard ?? []
+  const rule = event && ran.on?.find((entry) => entry.id === event.triggerId)
+  if (!event || !rule || !isPrStateEvent(rule) || !isPrStateEvent(event)) {
     return carried.slice(-MAX_HEARD)
   }
   const told = heardOf(event)

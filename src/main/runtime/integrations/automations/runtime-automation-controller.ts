@@ -155,7 +155,7 @@ export class RuntimeAutomationController {
     if (input.reuseSession && target.workspaceMode !== 'existing') {
       throw new Error('Session reuse requires an existing workspace target.')
     }
-    const { on: rules, bot: botTarget } = await botAutomationCreateRules(this, bot, input)
+    const { on: rules, bot: botTarget, once } = await botAutomationCreateRules(this, bot, input)
     const chosen = destination ?? input.destination
     return await this.webhooks.save(bot && { botId: bot.id }, rules, async (on, id) => {
       assertAutomationBotAtWrite(store, botTarget, pendingOfferBotId)
@@ -172,7 +172,7 @@ export class RuntimeAutomationController {
           sourceContext: input.sourceContext,
           ...(botTarget ? { bot: botTarget } : {}),
           ...(on ? { on } : {}),
-          ...(input.once ? { once: input.once } : {}),
+          ...(once ? { once } : {}),
           projectId: target.projectId,
           workspaceMode: target.workspaceMode,
           workspaceId: target.workspaceId,

@@ -148,12 +148,17 @@ describe('a re-made pull request wait', () => {
     rmSync(testState.dir, { recursive: true, force: true })
   })
 
-  /** `automations watch-pr`, run from `caller` (a chat's agent, or none); it runs in CHAT unless
-   *  `to` says otherwise. */
+  /** `automations watch-pr`, run from `caller` (a chat's agent, or none), as this host saves it: it
+   *  runs in CHAT unless `to` says otherwise, its rules name `subject` (a ref where the cloud takes
+   *  them), and `recurring` makes an ordinary event automation instead of a wait. */
   async function watchPr(
     pr: string,
     caller: string | undefined,
-    to: Partial<AutomationBotTarget> = {}
+    {
+      to = {},
+      subject = pr,
+      recurring = false
+    }: { to?: Partial<AutomationBotTarget>; subject?: string; recurring?: boolean } = {}
   ) {
     const wait: AutomationCreateInput = {
       name: `PR ${pr}`,
@@ -169,9 +174,9 @@ describe('a re-made pull request wait', () => {
         id: event,
         source: 'github',
         event,
-        subject: pr
+        subject
       })),
-      once: { by: NOW + 2 * 60 * 60 * 1000 }
+      ...(recurring ? {} : { once: { by: NOW + 2 * 60 * 60 * 1000 } })
     }
     const heard = await heardFromCallerTurn(
       {
@@ -182,10 +187,9 @@ describe('a re-made pull request wait', () => {
       caller,
       wait
     )
-    return store.createAutomation({
-      ...wait,
-      once: heard.length > 0 ? { ...wait.once, heard } : wait.once
-    })
+    return store.createAutomation(
+      heard.length > 0 && wait.once ? { ...wait, once: { ...wait.once, heard } } : wait
+    )
   }
 
   function stored(wait: Automation): Automation {
@@ -291,7 +295,7 @@ describe('a re-made pull request wait', () => {
 
     const next = await watchPr(PR, CHAT)
     const teammate = await watchPr(PR, TEAMMATE)
-    const otherBot = await watchPr(PR, CHAT, { botId: 'b2' })
+    const otherBot = await watchPr(PR, CHAT, { to: { botId: 'b2' } })
     expect(wakes(next, [passed])).toEqual([false])
     expect(wakes(teammate, [passed])).toEqual([true])
     expect(wakes(otherBot, [passed])).toEqual([true])
@@ -316,10 +320,10 @@ describe('a re-made pull request wait', () => {
     await wokeOn(PR, passed)
     // Made from the run's own turn, but to someone who never heard it.
     const elsewhere = [
-      await watchPr(PR, CHAT, { chat: { sessionId: 'chat-c' } }),
-      await watchPr(PR, CHAT, { runsIn: 'new', chat: undefined }),
-      await watchPr(PR, CHAT, { home: 'teammate-account' }),
-      await watchPr(PR, CHAT, { chat: undefined })
+      await watchPr(PR, CHAT, { to: { chat: { sessionId: 'chat-c' } } }),
+      await watchPr(PR, CHAT, { to: { runsIn: 'new', chat: undefined } }),
+      await watchPr(PR, CHAT, { to: { home: 'teammate-account' } }),
+      await watchPr(PR, CHAT, { to: { chat: undefined } })
     ]
     expect(elsewhere.map((wait) => wakes(wait, [passed])[0])).toEqual([true, true, true, true])
 
@@ -534,5 +538,26 @@ describe('a re-made pull request wait', () => {
         expect(shown.once).toEqual({ by: next.once?.by })
       }
     }
+  })
+
+  it('matches waits by the rules and chat they are saved with, refs and all', async () => {
+    const PR = 'stablyai/orca#54160'
+    const REF = 'github:777:pull:54160'
+    const passed = ciFinished(PR, HEAD_A, 1, 'passed')
+    const first = await watchPr(PR, undefined, { subject: REF })
+    took(CHAT, wake(first, passed))
+    const next = await watchPr(PR, CHAT, { subject: REF })
+    const otherPr = await watchPr(PR, CHAT, { subject: 'github:777:pull:1' })
+    expect([...wakes(next, [passed]), ...wakes(otherPr, [passed])]).toEqual([false, true])
+  })
+
+  it("carries nothing from an automation's run from before it became a wait", async () => {
+    const PR = 'stablyai/orca#54160'
+    const passed = ciFinished(PR, HEAD_A, 1, 'passed')
+    const ordinary = await watchPr(PR, undefined, { recurring: true })
+    took(CHAT, wake(ordinary, passed))
+    vi.setSystemTime(NOW + 1_000)
+    store.updateAutomation(ordinary.id, { once: { by: NOW + 2 * 60 * 60 * 1000 } })
+    expect(wakes(await watchPr(PR, CHAT), [passed])).toEqual([true])
   })
 })

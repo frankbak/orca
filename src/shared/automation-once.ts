@@ -12,7 +12,7 @@ export type AutomationOnce = {
   /** Set when the run its last wait started makes it (continuedHeard): pull request state it
    *  starts nothing on. Host-set, like `since`. */
   heard?: string[]
-  /** When an edit last broke how it follows its pull requests (breaksFollow); absent, since made. */
+  /** When an edit last started it following anew (breaksFollow); absent, since it was made. */
   since?: number
 }
 

@@ -1,7 +1,8 @@
-// A wait made from inside the run its bot's last wait on that pull request started, for the same
-// chat: what that wait heard, and what the run woke on, is already heard. Only the chat's current
-// turn counts when it is the one that took the run's prompt, and only when the earlier wait has
-// followed the pull request without a break since before the run. Anything else hears it all.
+// A wait made from inside the run its bot's last wait started, for the same chat and the same CI and
+// conflict rules: what that wait heard, and what the run woke on, is already heard. Only the chat's
+// current turn counts when it is the one that took the run's prompt, and only when the earlier wait
+// has followed without a break since before the run. Anything else hears it all. Both waits are
+// compared as saved, so a subject saved as a ref matches its own ref.
 import type { Automation } from '../../shared/automations/automation-definition'
 import type { ReadonlyAutomationRun } from '../../shared/automations/history/automation-run'
 import type { AgentJournalSnapshot } from '../../shared/agent-session/journal/agent-session-journal-types'
@@ -13,8 +14,9 @@ import {
 import { onceClaimedRun } from '../../shared/automation-once'
 import {
   continuedHeard,
+  followsPrState,
   followsSince,
-  prStateSubjects,
+  sameFollows,
   sameRecipient
 } from '../../shared/automation-wait-heard'
 import { automationRunOperationId } from './launch/automation-run-operation'
@@ -34,7 +36,9 @@ export type AutomationRunChatReads = {
   isCurrentTurn: (sessionId: string, turnItemId: string) => Promise<boolean>
 }
 
-type NewWait = Pick<Automation, 'bot' | 'on' | 'once'> & { enabled?: boolean }
+/** The wait as it is saved: its rules and recipient as this host keeps them (subjects as refs where
+ *  the cloud takes them), the form its earlier waits were saved in. */
+export type SavedWait = Pick<Automation, 'bot' | 'on' | 'once'> & { enabled?: boolean }
 
 /** The chat's current turn took the prompt: an accepted send that opened it or was steered into it. */
 async function currentTurnTook(
@@ -66,25 +70,21 @@ export async function heardFromCallerTurn(
     chat: AutomationRunChatReads
   },
   callerSessionId: string | undefined,
-  wait: NewWait
+  wait: SavedWait
 ): Promise<string[]> {
-  const subjects = prStateSubjects(wait)
   // A wait for a new conversation, or a paused one, tells someone who never heard it.
   if (
     !callerSessionId ||
     !wait.once ||
     wait.enabled === false ||
     wait.bot?.runsIn !== 'chat' ||
-    subjects.size === 0
+    !followsPrState(wait)
   ) {
     return []
   }
   const donors = deps.automations.filter(
     (entry) =>
-      entry.once &&
-      entry.enabled &&
-      sameRecipient(entry.bot, wait.bot) &&
-      [...prStateSubjects(entry)].some((subject) => subjects.has(subject))
+      entry.once && entry.enabled && sameRecipient(entry.bot, wait.bot) && sameFollows(entry, wait)
   )
   if (donors.length === 0) {
     return []
@@ -101,7 +101,7 @@ export async function heardFromCallerTurn(
     for (const { donor, run } of ran) {
       const messageId = automationRunOperationId(run, 'run-message')
       if (await currentTurnTook(deps.chat, callerSessionId, messageId)) {
-        return continuedHeard(wait, donor, run.event)
+        return continuedHeard(donor, run.event)
       }
     }
   } catch (error) {
@@ -121,14 +121,9 @@ export async function heardFromCaller(
     | 'listAutomationRunsByAutomation'
   >,
   callerSessionId: string | undefined,
-  wait: NewWait
+  wait: SavedWait
 ): Promise<string[]> {
-  if (
-    !callerSessionId ||
-    !wait.once ||
-    wait.bot?.runsIn !== 'chat' ||
-    prStateSubjects(wait).size === 0
-  ) {
+  if (!callerSessionId || !wait.once || wait.bot?.runsIn !== 'chat' || !followsPrState(wait)) {
     return []
   }
   await runtime.ensureStructuredAgentSessionHost().catch(() => undefined)

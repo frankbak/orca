@@ -13,9 +13,10 @@ import {
   withTriggerPeople
 } from '../../../automations/bot-trigger-people'
 import type { RuntimeAutomationController } from './runtime-automation-controller'
-import type {
-  RuntimeAutomationCreateInput,
-  RuntimeAutomationUpdateInput
+import {
+  onceAsSaved,
+  type RuntimeAutomationCreateInput,
+  type RuntimeAutomationUpdateInput
 } from './runtime-automation-run-context'
 import type { Bot } from '../../../../shared/bot-types'
 import {
@@ -66,7 +67,9 @@ export async function botAutomationCreateRules(
   const placed = bot
     ? await withPatchPlaceRefs(lookups.placeRefs(), bot.id, { on: rules, bot: inChat })
     : {}
-  return { on: placed.on ?? rules, bot: placed.bot ?? inChat }
+  const saved = { on: placed.on ?? rules, bot: placed.bot ?? inChat }
+  // A wait's `once` is read against the rules and chat it is saved with, as its earlier waits were.
+  return { ...saved, once: input.once && (await onceAsSaved(input, input.once, saved)) }
 }
 
 export async function patchBotAutomationUpdate(
