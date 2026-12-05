@@ -554,10 +554,19 @@ describe('a re-made pull request wait', () => {
   it("carries nothing from an automation's run from before it became a wait", async () => {
     const PR = 'stablyai/orca#54160'
     const passed = ciFinished(PR, HEAD_A, 1, 'passed')
+    const by = { once: { by: NOW + 2 * 60 * 60 * 1000 } }
+    // Made a wait in the same millisecond as its run: which came first is unknown.
+    const sameMoment = await watchPr(PR, undefined, { recurring: true })
+    took(CHAT, wake(sameMoment, passed))
+    store.updateAutomation(sameMoment.id, by)
+    expect(wakes(await watchPr(PR, CHAT), [passed])).toEqual([true])
+
+    store.deleteAutomation(sameMoment.id)
+    turnsEnd(CHAT)
     const ordinary = await watchPr(PR, undefined, { recurring: true })
     took(CHAT, wake(ordinary, passed))
     vi.setSystemTime(NOW + 1_000)
-    store.updateAutomation(ordinary.id, { once: { by: NOW + 2 * 60 * 60 * 1000 } })
+    store.updateAutomation(ordinary.id, by)
     expect(wakes(await watchPr(PR, CHAT), [passed])).toEqual([true])
   })
 })

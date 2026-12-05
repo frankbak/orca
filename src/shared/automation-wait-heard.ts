@@ -76,9 +76,15 @@ export function breaksFollow(
   )
 }
 
-/** Since when it has followed its pull requests without a break. */
-export function followsSince(automation: Pick<Automation, 'once' | 'createdAt'>): number {
-  return automation.once?.since ?? automation.createdAt
+/** A run made at `ranAt` started while it followed its pull requests without a break: any time
+ *  since it was made, or after the edit that last started it anew. One in that edit's millisecond
+ *  may be from before it, so it doesn't count. */
+export function ranWhileFollowing(
+  automation: Pick<Automation, 'once' | 'createdAt'>,
+  ranAt: number
+): boolean {
+  const since = automation.once?.since
+  return since === undefined ? ranAt >= automation.createdAt : ranAt > since
 }
 
 /** What the event told: its kind, pull request and key, and for ci_finished the result its text

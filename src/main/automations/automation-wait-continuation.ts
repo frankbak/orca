@@ -15,7 +15,7 @@ import { onceClaimedRun } from '../../shared/automation-once'
 import {
   continuedHeard,
   followsPrState,
-  followsSince,
+  ranWhileFollowing,
   sameFollows,
   sameRecipient
 } from '../../shared/automation-wait-heard'
@@ -94,7 +94,7 @@ export async function heardFromCallerTurn(
     .flatMap((donor) => {
       const run = onceClaimedRun(runs.get(donor.id) ?? [])
       // A run from before a pause or move may have heard state the cloud has since forgotten.
-      return run && run.createdAt >= followsSince(donor) ? [{ donor, run }] : []
+      return run && ranWhileFollowing(donor, run.createdAt) ? [{ donor, run }] : []
     })
     .sort((a, b) => b.run.createdAt - a.run.createdAt)
   try {
