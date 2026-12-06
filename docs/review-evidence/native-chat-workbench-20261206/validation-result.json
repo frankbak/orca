@@ -1,0 +1,210 @@
+{
+  "recordedAt": "2026-12-06T13:49:05.914Z",
+  "sourceHead": "a3d8fbef303cfac0242080f5e4add73f043a095d",
+  "source": "D:/workspaces/orca-native-chat-workbench-submit-20261206",
+  "integratedBase": "548602795279a9a6aa936be8352c1892079e0665",
+  "platform": "Windows x64",
+  "electron": "45.6.1",
+  "viewport": {
+    "width": 1600,
+    "height": 1000
+  },
+  "runs": {
+    "core": "1796563760716",
+    "browser": "1796563653724",
+    "cold": "1796563272777",
+    "edges": "1796564351887",
+    "visuals": "1796564734221"
+  },
+  "checks": [
+    {
+      "check": "toolbar toggles back to the focused original conversation",
+      "passed": true
+    },
+    {
+      "check": "same-project second conversation fills an empty slot and both remain visible",
+      "passed": true
+    },
+    {
+      "check": "catalog drag cancellation and outside drop preserve layout and focused project",
+      "passed": true
+    },
+    {
+      "check": "project Agent row can be dragged into an empty workbench slot without navigation",
+      "passed": true
+    },
+    {
+      "check": "CLI terminal is listed and can share the workbench with chat",
+      "passed": true
+    },
+    {
+      "check": "two CLI sessions keep independent input, working directories and PTYs across layout and original-view switches",
+      "passed": true
+    },
+    {
+      "check": "native chat sends preserve project ownership and header status follows actual stub turns",
+      "passed": true
+    },
+    {
+      "check": "eight actual sessions can be arranged, maximized, restored and reloaded without discarding any",
+      "passed": true
+    },
+    {
+      "check": "closing an actual chat removes its layout leaf instead of leaving a hole",
+      "passed": true
+    },
+    {
+      "check": "removing a displayed reference preserves its source chat and saved draft",
+      "passed": true
+    },
+    {
+      "check": "old risk 4815652630: real browser guest retains body geometry while its terminal is anchored",
+      "passed": true
+    },
+    {
+      "check": "Settings unsaved template guard cancels workbench entry, then permits explicit discard",
+      "passed": true
+    },
+    {
+      "check": "unavailable reference remains saved on Close and Exit preserves the current project",
+      "passed": true
+    },
+    {
+      "check": "old risk 4815652633: cold inactive saved terminals admit only the workbench target",
+      "passed": true
+    }
+  ],
+  "gate": {
+    "passed": 44,
+    "seconds": 202.6,
+    "changedFiles": 70,
+    "command": "corepack pnpm check:changed --base=548602795279a9a6aa936be8352c1892079e0665 --maxWorkers=2 --timeout=15",
+    "firstRun": "43/44; existing New Home Chat menu find timeout; isolated file 6/6; full rerun 44/44, assertions unchanged"
+  },
+  "browser": {
+    "original": {
+      "x": 766,
+      "y": 36,
+      "width": 484,
+      "height": 940,
+      "top": 36,
+      "right": 1250,
+      "bottom": 976,
+      "left": 766
+    },
+    "capture": {
+      "display": "flex",
+      "slot": {
+        "x": 766,
+        "y": 36,
+        "width": 484,
+        "height": 940,
+        "top": 36,
+        "right": 1250,
+        "bottom": 976,
+        "left": 766
+      },
+      "body": {
+        "x": 766,
+        "y": 36,
+        "width": 484,
+        "height": 940,
+        "top": 36,
+        "right": 1250,
+        "bottom": 976,
+        "left": 766
+      },
+      "guest": {
+        "x": 766,
+        "y": 78,
+        "width": 484,
+        "height": 898,
+        "top": 78,
+        "right": 1250,
+        "bottom": 976,
+        "left": 766
+      }
+    },
+    "resizedCapture": {
+      "display": "flex",
+      "slot": {
+        "x": 666,
+        "y": 36,
+        "width": 384,
+        "height": 840,
+        "top": 36,
+        "right": 1050,
+        "bottom": 876,
+        "left": 666
+      },
+      "body": {
+        "x": 666,
+        "y": 36,
+        "width": 384,
+        "height": 840,
+        "top": 36,
+        "right": 1050,
+        "bottom": 876,
+        "left": 666
+      },
+      "guest": {
+        "x": 666,
+        "y": 78,
+        "width": 384,
+        "height": 798,
+        "top": 78,
+        "right": 1050,
+        "bottom": 876,
+        "left": 666
+      }
+    },
+    "sameGuest": true,
+    "sameDocument": true,
+    "inactiveSlotInert": true,
+    "missingGeometryControl": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    }
+  },
+  "cold": {
+    "savedTabs": 6,
+    "observedSamples": 4,
+    "observeMs": 9000,
+    "actualTerminals": 1,
+    "unrelatedMounted": false,
+    "explicitSecondSelectionPassed": true
+  },
+  "preservation": {
+    "initialOrcaProcesses": 10,
+    "originalRootProcessIds": [
+      15232,
+      18512,
+      15692
+    ],
+    "allInitialRootsStillPresent": true,
+    "exitedOriginalChildProcessIds": [
+      23476
+    ],
+    "testWindowsHidden": [
+      {
+        "id": 1,
+        "visible": false,
+        "focused": false
+      }
+    ],
+    "productionDeploymentChanged": false,
+    "originalAgentSessionsOperated": false
+  },
+  "limitations": [
+    "Windows only; real SSH/mobile/macOS/Linux and provider authentication remain untested.",
+    "Native chat uses repository Claude protocol stub through real runtime/session plumbing; Windows shell terminals and local browser guests are real.",
+    "Hidden browser full-page bitmap output showed tiling; those images are excluded from public visual proof. Browser risk check proves live paint-lease geometry, guest/document retention and inactive focus blocking, not full-page screenshot pixel correctness.",
+    "No comparative performance benchmark or human approval is implied."
+  ]
+}

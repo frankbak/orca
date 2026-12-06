@@ -1,0 +1,304 @@
+{
+  "workspaceId": "30d5e9c9-9ad8-4646-b928-e3a8600b0835::D:/workspaces/Multi-project split screen/validation/current-electron/1796563272777/Project-C",
+  "cold": [
+    {
+      "id": "530145ed-ae58-4dee-9f4f-81c905dfd4d1",
+      "leaf": "d7ce7d6e-b89b-4089-b47d-d357eaf4ebe1",
+      "title": "Cold saved terminal 1"
+    },
+    {
+      "id": "868daf03-5134-4a1e-b108-fd72a9afbc26",
+      "leaf": "a9697522-00a5-4cd6-8b50-7f27a8c00a25",
+      "title": "Cold saved terminal 2"
+    },
+    {
+      "id": "554d4058-278b-4942-b336-1884347ed041",
+      "leaf": "d790338f-eff2-4e6d-94c8-5336780e13b1",
+      "title": "Cold saved terminal 3"
+    },
+    {
+      "id": "f3257b75-c4a3-4b34-95e7-e6f062b06805",
+      "leaf": "a77d4307-7f6b-498c-ac48-16e4750cb681",
+      "title": "Cold saved terminal 4"
+    },
+    {
+      "id": "3ed85196-6633-4bc9-b20d-f560c396e755",
+      "leaf": "89d02659-6916-4775-aa37-4f9492b97df0",
+      "title": "Cold saved terminal 5"
+    },
+    {
+      "id": "9f330557-1aec-47e1-9f98-9fae164a7661",
+      "leaf": "deefa5d6-9237-4218-abbf-bf60f6d4f3ce",
+      "title": "Cold saved terminal 6"
+    }
+  ],
+  "observations": [
+    {
+      "active": "9daedffd-0e5b-4cea-bceb-2af63c042874::D:/workspaces/Multi-project split screen/validation/current-electron/1796563272777/Project-B",
+      "savedTabs": [
+        "530145ed-ae58-4dee-9f4f-81c905dfd4d1",
+        "868daf03-5134-4a1e-b108-fd72a9afbc26",
+        "554d4058-278b-4942-b336-1884347ed041",
+        "f3257b75-c4a3-4b34-95e7-e6f062b06805",
+        "3ed85196-6633-4bc9-b20d-f560c396e755",
+        "9f330557-1aec-47e1-9f98-9fae164a7661"
+      ],
+      "tabs": [
+        {
+          "id": "530145ed-ae58-4dee-9f4f-81c905dfd4d1",
+          "manager": true,
+          "ptys": [
+            "30d5e9c9-9ad8-4646-b928-e3a8600b0835::D:/workspaces/Multi-project split screen/validation/current-electron/1796563272777/Project-C@@e2c31e62"
+          ],
+          "bindings": {
+            "d7ce7d6e-b89b-4089-b47d-d357eaf4ebe1": "30d5e9c9-9ad8-4646-b928-e3a8600b0835::D:/workspaces/Multi-project split screen/validation/current-electron/1796563272777/Project-C@@e2c31e62"
+          },
+          "hostCount": 1
+        },
+        {
+          "id": "868daf03-5134-4a1e-b108-fd72a9afbc26",
+          "manager": false,
+          "ptys": [],
+          "bindings": {},
+          "hostCount": 0
+        },
+        {
+          "id": "554d4058-278b-4942-b336-1884347ed041",
+          "manager": false,
+          "ptys": [],
+          "bindings": {},
+          "hostCount": 0
+        },
+        {
+          "id": "f3257b75-c4a3-4b34-95e7-e6f062b06805",
+          "manager": false,
+          "ptys": [],
+          "bindings": {},
+          "hostCount": 0
+        },
+        {
+          "id": "3ed85196-6633-4bc9-b20d-f560c396e755",
+          "manager": false,
+          "ptys": [],
+          "bindings": {},
+          "hostCount": 0
+        },
+        {
+          "id": "9f330557-1aec-47e1-9f98-9fae164a7661",
+          "manager": false,
+          "ptys": [],
+          "bindings": {},
+          "hostCount": 0
+        }
+      ]
+    },
+    {
+      "active": "9daedffd-0e5b-4cea-bceb-2af63c042874::D:/workspaces/Multi-project split screen/validation/current-electron/1796563272777/Project-B",
+      "savedTabs": [
+        "530145ed-ae58-4dee-9f4f-81c905dfd4d1",
+        "868daf03-5134-4a1e-b108-fd72a9afbc26",
+        "554d4058-278b-4942-b336-1884347ed041",
+        "f3257b75-c4a3-4b34-95e7-e6f062b06805",
+        "3ed85196-6633-4bc9-b20d-f560c396e755",
+        "9f330557-1aec-47e1-9f98-9fae164a7661"
+      ],
+      "tabs": [
+        {
+          "id": "530145ed-ae58-4dee-9f4f-81c905dfd4d1",
+          "manager": true,
+          "ptys": [
+            "30d5e9c9-9ad8-4646-b928-e3a8600b0835::D:/workspaces/Multi-project split screen/validation/current-electron/1796563272777/Project-C@@e2c31e62"
+          ],
+          "bindings": {
+            "d7ce7d6e-b89b-4089-b47d-d357eaf4ebe1": "30d5e9c9-9ad8-4646-b928-e3a8600b0835::D:/workspaces/Multi-project split screen/validation/current-electron/1796563272777/Project-C@@e2c31e62"
+          },
+          "hostCount": 1
+        },
+        {
+          "id": "868daf03-5134-4a1e-b108-fd72a9afbc26",
+          "manager": false,
+          "ptys": [],
+          "bindings": {},
+          "hostCount": 0
+        },
+        {
+          "id": "554d4058-278b-4942-b336-1884347ed041",
+          "manager": false,
+          "ptys": [],
+          "bindings": {},
+          "hostCount": 0
+        },
+        {
+          "id": "f3257b75-c4a3-4b34-95e7-e6f062b06805",
+          "manager": false,
+          "ptys": [],
+          "bindings": {},
+          "hostCount": 0
+        },
+        {
+          "id": "3ed85196-6633-4bc9-b20d-f560c396e755",
+          "manager": false,
+          "ptys": [],
+          "bindings": {},
+          "hostCount": 0
+        },
+        {
+          "id": "9f330557-1aec-47e1-9f98-9fae164a7661",
+          "manager": false,
+          "ptys": [],
+          "bindings": {},
+          "hostCount": 0
+        }
+      ]
+    },
+    {
+      "active": "9daedffd-0e5b-4cea-bceb-2af63c042874::D:/workspaces/Multi-project split screen/validation/current-electron/1796563272777/Project-B",
+      "savedTabs": [
+        "530145ed-ae58-4dee-9f4f-81c905dfd4d1",
+        "868daf03-5134-4a1e-b108-fd72a9afbc26",
+        "554d4058-278b-4942-b336-1884347ed041",
+        "f3257b75-c4a3-4b34-95e7-e6f062b06805",
+        "3ed85196-6633-4bc9-b20d-f560c396e755",
+        "9f330557-1aec-47e1-9f98-9fae164a7661"
+      ],
+      "tabs": [
+        {
+          "id": "530145ed-ae58-4dee-9f4f-81c905dfd4d1",
+          "manager": true,
+          "ptys": [
+            "30d5e9c9-9ad8-4646-b928-e3a8600b0835::D:/workspaces/Multi-project split screen/validation/current-electron/1796563272777/Project-C@@e2c31e62"
+          ],
+          "bindings": {
+            "d7ce7d6e-b89b-4089-b47d-d357eaf4ebe1": "30d5e9c9-9ad8-4646-b928-e3a8600b0835::D:/workspaces/Multi-project split screen/validation/current-electron/1796563272777/Project-C@@e2c31e62"
+          },
+          "hostCount": 1
+        },
+        {
+          "id": "868daf03-5134-4a1e-b108-fd72a9afbc26",
+          "manager": false,
+          "ptys": [],
+          "bindings": {},
+          "hostCount": 0
+        },
+        {
+          "id": "554d4058-278b-4942-b336-1884347ed041",
+          "manager": false,
+          "ptys": [],
+          "bindings": {},
+          "hostCount": 0
+        },
+        {
+          "id": "f3257b75-c4a3-4b34-95e7-e6f062b06805",
+          "manager": false,
+          "ptys": [],
+          "bindings": {},
+          "hostCount": 0
+        },
+        {
+          "id": "3ed85196-6633-4bc9-b20d-f560c396e755",
+          "manager": false,
+          "ptys": [],
+          "bindings": {},
+          "hostCount": 0
+        },
+        {
+          "id": "9f330557-1aec-47e1-9f98-9fae164a7661",
+          "manager": false,
+          "ptys": [],
+          "bindings": {},
+          "hostCount": 0
+        }
+      ]
+    },
+    {
+      "active": "9daedffd-0e5b-4cea-bceb-2af63c042874::D:/workspaces/Multi-project split screen/validation/current-electron/1796563272777/Project-B",
+      "savedTabs": [
+        "530145ed-ae58-4dee-9f4f-81c905dfd4d1",
+        "868daf03-5134-4a1e-b108-fd72a9afbc26",
+        "554d4058-278b-4942-b336-1884347ed041",
+        "f3257b75-c4a3-4b34-95e7-e6f062b06805",
+        "3ed85196-6633-4bc9-b20d-f560c396e755",
+        "9f330557-1aec-47e1-9f98-9fae164a7661"
+      ],
+      "tabs": [
+        {
+          "id": "530145ed-ae58-4dee-9f4f-81c905dfd4d1",
+          "manager": true,
+          "ptys": [
+            "30d5e9c9-9ad8-4646-b928-e3a8600b0835::D:/workspaces/Multi-project split screen/validation/current-electron/1796563272777/Project-C@@e2c31e62"
+          ],
+          "bindings": {
+            "d7ce7d6e-b89b-4089-b47d-d357eaf4ebe1": "30d5e9c9-9ad8-4646-b928-e3a8600b0835::D:/workspaces/Multi-project split screen/validation/current-electron/1796563272777/Project-C@@e2c31e62"
+          },
+          "hostCount": 1
+        },
+        {
+          "id": "868daf03-5134-4a1e-b108-fd72a9afbc26",
+          "manager": false,
+          "ptys": [],
+          "bindings": {},
+          "hostCount": 0
+        },
+        {
+          "id": "554d4058-278b-4942-b336-1884347ed041",
+          "manager": false,
+          "ptys": [],
+          "bindings": {},
+          "hostCount": 0
+        },
+        {
+          "id": "f3257b75-c4a3-4b34-95e7-e6f062b06805",
+          "manager": false,
+          "ptys": [],
+          "bindings": {},
+          "hostCount": 0
+        },
+        {
+          "id": "3ed85196-6633-4bc9-b20d-f560c396e755",
+          "manager": false,
+          "ptys": [],
+          "bindings": {},
+          "hostCount": 0
+        },
+        {
+          "id": "9f330557-1aec-47e1-9f98-9fae164a7661",
+          "manager": false,
+          "ptys": [],
+          "bindings": {},
+          "hostCount": 0
+        }
+      ]
+    }
+  ],
+  "actual": {
+    "terminals": [
+      {
+        "handle": "term_27bd5e5f-7c7e-458d-a1dd-92fe08422f93",
+        "ptyId": "30d5e9c9-9ad8-4646-b928-e3a8600b0835::D:/workspaces/Multi-project split screen/validation/current-electron/1796563272777/Project-C@@e2c31e62",
+        "incarnationId": "03fc34bb-7793-4e55-b16f-d35061eb9223",
+        "orphaned": false,
+        "worktreeId": "30d5e9c9-9ad8-4646-b928-e3a8600b0835::D:/workspaces/Multi-project split screen/validation/current-electron/1796563272777/Project-C",
+        "worktreePath": "D:/workspaces/Multi-project split screen/validation/current-electron/1796563272777/Project-C",
+        "branch": "",
+        "tabId": "530145ed-ae58-4dee-9f4f-81c905dfd4d1",
+        "leafId": "d7ce7d6e-b89b-4089-b47d-d357eaf4ebe1",
+        "title": "Cold saved terminal 1",
+        "connected": true,
+        "writable": true,
+        "lastOutputAt": 1796563310891,
+        "executionHostId": "local"
+      }
+    ],
+    "hostScope": {
+      "hostIds": [
+        "local"
+      ],
+      "omittedHostIds": []
+    },
+    "topologyRevisions": {
+      "30d5e9c9-9ad8-4646-b928-e3a8600b0835::D:/workspaces/Multi-project split screen/validation/current-electron/1796563272777/Project-C": 0
+    },
+    "totalCount": 1,
+    "truncated": false
+  }
+}

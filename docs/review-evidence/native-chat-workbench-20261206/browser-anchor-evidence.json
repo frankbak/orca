@@ -1,0 +1,634 @@
+{
+  "before": {
+    "slot": {
+      "x": 766,
+      "y": 36,
+      "width": 484,
+      "height": 940,
+      "top": 36,
+      "right": 1250,
+      "bottom": 976,
+      "left": 766
+    },
+    "body": {
+      "x": 766,
+      "y": 36,
+      "width": 484,
+      "height": 940,
+      "top": 36,
+      "right": 1250,
+      "bottom": 976,
+      "left": 766
+    },
+    "guest": {
+      "x": 766,
+      "y": 78,
+      "width": 484,
+      "height": 898,
+      "top": 78,
+      "right": 1250,
+      "bottom": 976,
+      "left": 766
+    },
+    "guestId": 2,
+    "identity": "8f87bb2a-d633-4b7d-95b6-40f1941f640f",
+    "inert": false,
+    "ariaHidden": "false",
+    "anchor": "--orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36",
+    "style": "position: absolute; position-anchor: --orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36; top: anchor(--orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36 top); left: anchor(--orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36 left); width: anchor-size(--orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36 width); height: anchor-size(--orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36 height); display: flex; pointer-events: auto; opacity: 1;",
+    "groupStyle": "anchor-name: --orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36;",
+    "parents": [
+      {
+        "tag": "DIV",
+        "className": "absolute inset-0 flex",
+        "rect": {
+          "x": 281,
+          "y": 0,
+          "width": 969,
+          "height": 976,
+          "top": 0,
+          "right": 1250,
+          "bottom": 976,
+          "left": 281
+        },
+        "style": null
+      },
+      {
+        "tag": "DIV",
+        "className": "relative flex flex-1 min-w-0 min-h-0 overflow-hidden",
+        "rect": {
+          "x": 281,
+          "y": 0,
+          "width": 969,
+          "height": 976,
+          "top": 0,
+          "right": 1250,
+          "bottom": 976,
+          "left": 281
+        },
+        "style": null
+      },
+      {
+        "tag": "DIV",
+        "className": "group/tab-group relative flex flex-col flex-1 min-w-0 min-h-0 overflow-hidden",
+        "rect": {
+          "x": 766,
+          "y": 0,
+          "width": 484,
+          "height": 976,
+          "top": 0,
+          "right": 1250,
+          "bottom": 976,
+          "left": 766
+        },
+        "style": null
+      }
+    ]
+  },
+  "anchored": {
+    "slot": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "body": {
+      "x": 766,
+      "y": 36,
+      "width": 484,
+      "height": 940,
+      "top": 36,
+      "right": 1250,
+      "bottom": 976,
+      "left": 766
+    },
+    "guest": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "guestId": 2,
+    "identity": "8f87bb2a-d633-4b7d-95b6-40f1941f640f",
+    "inert": true,
+    "ariaHidden": "true",
+    "anchor": "--orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36",
+    "style": "position: absolute; position-anchor: --orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36; top: anchor(--orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36 top); left: anchor(--orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36 left); width: anchor-size(--orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36 width); height: anchor-size(--orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36 height); display: none; pointer-events: none; opacity: 0;",
+    "groupStyle": "anchor-name: --orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36;",
+    "parents": [
+      {
+        "tag": "DIV",
+        "className": "contents",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "style": null
+      },
+      {
+        "tag": "DIV",
+        "className": "relative flex flex-1 min-w-0 min-h-0 overflow-hidden",
+        "rect": {
+          "x": 281,
+          "y": 0,
+          "width": 969,
+          "height": 976,
+          "top": 0,
+          "right": 1250,
+          "bottom": 976,
+          "left": 281
+        },
+        "style": null
+      },
+      {
+        "tag": "DIV",
+        "className": "group/tab-group relative flex flex-col flex-1 min-w-0 min-h-0 overflow-hidden",
+        "rect": {
+          "x": 766,
+          "y": 0,
+          "width": 484,
+          "height": 976,
+          "top": 0,
+          "right": 1250,
+          "bottom": 976,
+          "left": 766
+        },
+        "style": null
+      }
+    ]
+  },
+  "capture": [
+    {
+      "display": "none",
+      "slot": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "body": {
+        "x": 766,
+        "y": 36,
+        "width": 484,
+        "height": 940,
+        "top": 36,
+        "right": 1250,
+        "bottom": 976,
+        "left": 766
+      },
+      "guest": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    {
+      "display": "flex",
+      "slot": {
+        "x": 766,
+        "y": 36,
+        "width": 484,
+        "height": 940,
+        "top": 36,
+        "right": 1250,
+        "bottom": 976,
+        "left": 766
+      },
+      "body": {
+        "x": 766,
+        "y": 36,
+        "width": 484,
+        "height": 940,
+        "top": 36,
+        "right": 1250,
+        "bottom": 976,
+        "left": 766
+      },
+      "guest": {
+        "x": 766,
+        "y": 78,
+        "width": 484,
+        "height": 898,
+        "top": 78,
+        "right": 1250,
+        "bottom": 976,
+        "left": 766
+      }
+    },
+    {
+      "display": "none",
+      "slot": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "body": {
+        "x": 766,
+        "y": 36,
+        "width": 484,
+        "height": 940,
+        "top": 36,
+        "right": 1250,
+        "bottom": 976,
+        "left": 766
+      },
+      "guest": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    }
+  ],
+  "resized": {
+    "slot": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "body": {
+      "x": 666,
+      "y": 36,
+      "width": 384,
+      "height": 840,
+      "top": 36,
+      "right": 1050,
+      "bottom": 876,
+      "left": 666
+    },
+    "guest": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "guestId": 2,
+    "identity": "8f87bb2a-d633-4b7d-95b6-40f1941f640f",
+    "inert": true,
+    "ariaHidden": "true",
+    "anchor": "--orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36",
+    "style": "position: absolute; position-anchor: --orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36; top: anchor(--orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36 top); left: anchor(--orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36 left); width: anchor-size(--orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36 width); height: anchor-size(--orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36 height); display: none; pointer-events: none; opacity: 0;",
+    "groupStyle": "anchor-name: --orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36;",
+    "parents": [
+      {
+        "tag": "DIV",
+        "className": "contents",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "style": null
+      },
+      {
+        "tag": "DIV",
+        "className": "relative flex flex-1 min-w-0 min-h-0 overflow-hidden",
+        "rect": {
+          "x": 281,
+          "y": 0,
+          "width": 769,
+          "height": 876,
+          "top": 0,
+          "right": 1050,
+          "bottom": 876,
+          "left": 281
+        },
+        "style": null
+      },
+      {
+        "tag": "DIV",
+        "className": "group/tab-group relative flex flex-col flex-1 min-w-0 min-h-0 overflow-hidden",
+        "rect": {
+          "x": 666,
+          "y": 0,
+          "width": 384,
+          "height": 876,
+          "top": 0,
+          "right": 1050,
+          "bottom": 876,
+          "left": 666
+        },
+        "style": null
+      }
+    ]
+  },
+  "resizedCapture": [
+    {
+      "display": "none",
+      "slot": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "body": {
+        "x": 666,
+        "y": 36,
+        "width": 384,
+        "height": 840,
+        "top": 36,
+        "right": 1050,
+        "bottom": 876,
+        "left": 666
+      },
+      "guest": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    {
+      "display": "flex",
+      "slot": {
+        "x": 666,
+        "y": 36,
+        "width": 384,
+        "height": 840,
+        "top": 36,
+        "right": 1050,
+        "bottom": 876,
+        "left": 666
+      },
+      "body": {
+        "x": 666,
+        "y": 36,
+        "width": 384,
+        "height": 840,
+        "top": 36,
+        "right": 1050,
+        "bottom": 876,
+        "left": 666
+      },
+      "guest": {
+        "x": 666,
+        "y": 78,
+        "width": 384,
+        "height": 798,
+        "top": 78,
+        "right": 1050,
+        "bottom": 876,
+        "left": 666
+      }
+    },
+    {
+      "display": "none",
+      "slot": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "body": {
+        "x": 666,
+        "y": 36,
+        "width": 384,
+        "height": 840,
+        "top": 36,
+        "right": 1050,
+        "bottom": 876,
+        "left": 666
+      },
+      "guest": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    }
+  ],
+  "missingGeometryControl": {
+    "slot": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "body": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "guest": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "guestId": 2,
+    "identity": "8f87bb2a-d633-4b7d-95b6-40f1941f640f",
+    "inert": true,
+    "ariaHidden": "true",
+    "anchor": "--orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36",
+    "style": "position: absolute; position-anchor: --orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36; top: anchor(--orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36 top); left: anchor(--orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36 left); width: anchor-size(--orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36 width); height: anchor-size(--orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36 height); display: none; pointer-events: none; opacity: 0;",
+    "groupStyle": "anchor-name: --orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36;",
+    "parents": [
+      {
+        "tag": "DIV",
+        "className": "contents",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "style": null
+      },
+      {
+        "tag": "DIV",
+        "className": "relative flex flex-1 min-w-0 min-h-0 overflow-hidden",
+        "rect": {
+          "x": 281,
+          "y": 0,
+          "width": 769,
+          "height": 876,
+          "top": 0,
+          "right": 1050,
+          "bottom": 876,
+          "left": 281
+        },
+        "style": null
+      },
+      {
+        "tag": "DIV",
+        "className": "group/tab-group relative flex flex-col flex-1 min-w-0 min-h-0 overflow-hidden",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "style": null
+      }
+    ]
+  },
+  "restored": {
+    "slot": {
+      "x": 766,
+      "y": 36,
+      "width": 484,
+      "height": 940,
+      "top": 36,
+      "right": 1250,
+      "bottom": 976,
+      "left": 766
+    },
+    "body": {
+      "x": 766,
+      "y": 36,
+      "width": 484,
+      "height": 940,
+      "top": 36,
+      "right": 1250,
+      "bottom": 976,
+      "left": 766
+    },
+    "guest": {
+      "x": 766,
+      "y": 78,
+      "width": 484,
+      "height": 898,
+      "top": 78,
+      "right": 1250,
+      "bottom": 976,
+      "left": 766
+    },
+    "guestId": 2,
+    "identity": "8f87bb2a-d633-4b7d-95b6-40f1941f640f",
+    "inert": false,
+    "ariaHidden": "false",
+    "anchor": "--orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36",
+    "style": "position: absolute; position-anchor: --orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36; top: anchor(--orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36 top); left: anchor(--orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36 left); width: anchor-size(--orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36 width); height: anchor-size(--orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36 height); display: flex; pointer-events: auto; opacity: 1;",
+    "groupStyle": "anchor-name: --orca-tab-group-body-34-36-66-34-37-35-37-39-2d-32-63-61-62-2d-34-61-35-39-2d-38-31-36-63-2d-64-62-33-31-35-33-35-30-31-38-63-36;",
+    "parents": [
+      {
+        "tag": "DIV",
+        "className": "absolute inset-0 flex",
+        "rect": {
+          "x": 281,
+          "y": 0,
+          "width": 969,
+          "height": 976,
+          "top": 0,
+          "right": 1250,
+          "bottom": 976,
+          "left": 281
+        },
+        "style": null
+      },
+      {
+        "tag": "DIV",
+        "className": "relative flex flex-1 min-w-0 min-h-0 overflow-hidden",
+        "rect": {
+          "x": 281,
+          "y": 0,
+          "width": 969,
+          "height": 976,
+          "top": 0,
+          "right": 1250,
+          "bottom": 976,
+          "left": 281
+        },
+        "style": null
+      },
+      {
+        "tag": "DIV",
+        "className": "group/tab-group relative flex flex-col flex-1 min-w-0 min-h-0 overflow-hidden",
+        "rect": {
+          "x": 766,
+          "y": 0,
+          "width": 484,
+          "height": 976,
+          "top": 0,
+          "right": 1250,
+          "bottom": 976,
+          "left": 766
+        },
+        "style": null
+      }
+    ]
+  }
+}
